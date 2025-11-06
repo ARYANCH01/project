@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Logger - Diet Analyzer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 1rem;
+            margin: -20px -20px 20px -20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .meal-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+
+        .food-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        select, button {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f8f8f8;
+            font-weight: bold;
+        }
+
+        .total-section {
+            background: #2E7D32;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .total-section h2 {
+            color: white;
+        }
+
+        .total-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .total-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .delete-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #cc0000;
+        }
+
+        .home-link {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="home-link">← Back to Home</a>
+            <h1>Food Logger</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="meal-section">
+            <h2>Breakfast</h2>
+            <div class="food-selector">
+                <select id="breakfastFood">
+                    <option value="">Select a food item...</option>
+                </select>
+                <button onclick="addFood('breakfast')">Add Food</button>
+            </div>
+            <table id="breakfastTable">
+                <thead>
+                    <tr>
+                        <th>Food Item</th>
+                        <th>Calories</th>
+                        <th>Protein</th>
+                        <th>Carbs</th>
+                        <th>Fat</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="meal-section">
+            <h2>Lunch</h2>
+            <div class="food-selector">
+                <select id="lunchFood">
+                    <option value="">Select a food item...</option>
+                </select>
+                <button onclick="addFood('lunch')">Add Food</button>
+            </div>
+            <table id="lunchTable">
+                <thead>
+                    <tr>
+                        <th>Food Item</th>
+                        <th>Calories</th>
+                        <th>Protein</th>
+                        <th>Carbs</th>
+                        <th>Fat</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="meal-section">
+            <h2>Dinner</h2>
+            <div class="food-selector">
+                <select id="dinnerFood">
+                    <option value="">Select a food item...</option>
+                </select>
+                <button onclick="addFood('dinner')">Add Food</button>
+            </div>
+            <table id="dinnerTable">
+                <thead>
+                    <tr>
+                        <th>Food Item</th>
+                        <th>Calories</th>
+                        <th>Protein</th>
+                        <th>Carbs</th>
+                        <th>Fat</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="total-section">
+            <h2>Daily Totals</h2>
+            <div class="total-grid">
+                <div class="total-item">
+                    <div>Total Calories</div>
+                    <div id="totalCalories">0</div>
+                </div>
+                <div class="total-item">
+                    <div>Total Protein</div>
+                    <div id="totalProtein">0g</div>
+                </div>
+                <div class="total-item">
+                    <div>Total Carbs</div>
+                    <div id="totalCarbs">0g</div>
+                </div>
+                <div class="total-item">
+                    <div>Total Fat</div>
+                    <div id="totalFat">0g</div>
+                </div>
+            </div>
+            <button onclick="generatePieChart()" class="viz-button">Generate Macros Pie Chart</button>
+            <div id="chartMessage" class="chart-message"></div>
+        </div>
+
+        <style>
+            .viz-button {
+                background: #fff;
+                color: #2E7D32;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 4px;
+                margin-top: 20px;
+                cursor: pointer;
+                font-weight: bold;
+            }
+            .viz-button:hover {
+                background: #f0f0f0;
+            }
+            .chart-message {
+                margin-top: 10px;
+                color: #fff;
+                font-size: 0.9em;
+            }
+            .command-text {
+                background: rgba(255,255,255,0.1);
+                padding: 4px 8px;
+                border-radius: 4px;
+                font-family: monospace;
+            }
+            .copy-btn {
+                background: rgba(255,255,255,0.2);
+                color: white;
+                border: none;
+                padding: 4px 8px;
+                border-radius: 4px;
+                cursor: pointer;
+                margin-left: 8px;
+                font-size: 0.9em;
+            }
+            .copy-btn:hover {
+                background: rgba(255,255,255,0.3);
+            }
+        </style>
+    </div>
+
+    <script>
+        // Food database with nutritional information
+        const foodDatabase = {
+            "Oatmeal Bowl": { calories: 307, protein: 13, carbs: 55, fat: 5 },
+            "Scrambled Eggs": { calories: 210, protein: 14, carbs: 2, fat: 16 },
+            "Banana": { calories: 105, protein: 1.3, carbs: 27, fat: 0.4 },
+            "Greek Yogurt": { calories: 130, protein: 12, carbs: 9, fat: 4 },
+            "Chicken Breast": { calories: 165, protein: 31, carbs: 0, fat: 3.6 },
+            "Brown Rice": { calories: 216, protein: 5, carbs: 45, fat: 1.8 },
+            "Mixed Salad": { calories: 70, protein: 2, carbs: 10, fat: 4 },
+            "Salmon Fillet": { calories: 208, protein: 22, carbs: 0, fat: 13 },
+            "Sweet Potato": { calories: 103, protein: 2, carbs: 24, fat: 0 },
+            "Quinoa Bowl": { calories: 222, protein: 8, carbs: 39, fat: 4 },
+            "Turkey Sandwich": { calories: 320, protein: 21, carbs: 41, fat: 9 },
+            "Protein Shake": { calories: 150, protein: 25, carbs: 5, fat: 2 },
+            "Almonds (1oz)": { calories: 164, protein: 6, carbs: 6, fat: 14 },
+            "Apple": { calories: 95, protein: 0.5, carbs: 25, fat: 0.3 },
+            "Grilled Vegetables": { calories: 85, protein: 3, carbs: 15, fat: 3 }
+        };
+
+        // Initialize food selectors
+        function initFoodSelectors() {
+            const selectors = ['breakfastFood', 'lunchFood', 'dinnerFood'];
+            selectors.forEach(id => {
+                const select = document.getElementById(id);
+                Object.keys(foodDatabase).forEach(food => {
+                    const option = document.createElement('option');
+                    option.value = food;
+                    option.textContent = food;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // Add food to meal table
+        function addFood(meal) {
+            const select = document.getElementById(`${meal}Food`);
+            const food = select.value;
+            
+            if (!food) return;
+
+            const table = document.getElementById(`${meal}Table`).getElementsByTagName('tbody')[0];
+            const row = table.insertRow();
+            const data = foodDatabase[food];
+
+            row.innerHTML = `
+                <td>${food}</td>
+                <td>${data.calories}</td>
+                <td>${data.protein}g</td>
+                <td>${data.carbs}g</td>
+                <td>${data.fat}g</td>
+                <td><button class="delete-btn" onclick="deleteFood(this)">Delete</button></td>
+            `;
+
+            updateTotals();
+        }
+
+        // Delete food item
+        function deleteFood(btn) {
+            const row = btn.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+            updateTotals();
+        }
+
+        // Update total nutrition values
+        function updateTotals() {
+            let totals = { calories: 0, protein: 0, carbs: 0, fat: 0 };
+            
+            ['breakfast', 'lunch', 'dinner'].forEach(meal => {
+                const rows = document.getElementById(`${meal}Table`).getElementsByTagName('tbody')[0].rows;
+                for (let row of rows) {
+                    totals.calories += parseFloat(row.cells[1].textContent);
+                    totals.protein += parseFloat(row.cells[2].textContent);
+                    totals.carbs += parseFloat(row.cells[3].textContent);
+                    totals.fat += parseFloat(row.cells[4].textContent);
+                }
+            });
+
+            document.getElementById('totalCalories').textContent = Math.round(totals.calories);
+            document.getElementById('totalProtein').textContent = Math.round(totals.protein) + 'g';
+            document.getElementById('totalCarbs').textContent = Math.round(totals.carbs) + 'g';
+            document.getElementById('totalFat').textContent = Math.round(totals.fat) + 'g';
+        }
+
+        // Initialize the page
+        initFoodSelectors();
+
+        // Function to copy command to clipboard
+        function copyCommand() {
+            const command = 'python graph.py';
+            navigator.clipboard.writeText(command).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+
+        // Function to generate pie chart using Python script
+        function generatePieChart() {
+            // Get the values without 'g' suffix
+            const carbsValue = document.getElementById('totalCarbs').textContent.replace('g', '');
+            const proteinValue = document.getElementById('totalProtein').textContent.replace('g', '');
+            const fatValue = document.getElementById('totalFat').textContent.replace('g', '');
+            
+            const totals = {
+                carbs: carbsValue,
+                protein: proteinValue,
+                fat: fatValue
+            };
+
+            // Create a Blob with the data
+            const blob = new Blob([JSON.stringify(totals)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            // Create a link to download the file
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'macros_data.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const message = 'python graph.py';
+            document.getElementById('chartMessage').innerHTML = 
+                '1. Move the downloaded macros_data.json from Downloads to C:\\Users\\aryan\\Desktop\\project<br>' +
+                '2. Open terminal in C:\\Users\\aryan\\Desktop\\project<br>' +
+                '3. Run this command: <span class="command-text">python graph.py</span> ' +
+                '<button onclick="copyCommand()" class="copy-btn">Copy Command</button><br>' +
+                '4. The pie chart will open automatically';
+        }
+    </script>
+</body>
+</html>
